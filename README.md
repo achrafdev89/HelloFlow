@@ -162,3 +162,8 @@ The Pages build is demo-only. To host the authenticated version, deploy Node.js 
 ---
 
 <div align="center">Created with love by Achraf Chibane ❤️</div>
+
+
+## Contributing
+
+Help improve HelloFlow by reporting reproducible issues, suggesting accessibility improvements, or submitting focused changes. Read the [contributor guide](CONTRIBUTING.md) for local setup, verification steps, and safe handling of demo data.
