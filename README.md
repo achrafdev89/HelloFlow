@@ -3,7 +3,7 @@
   <h1>HelloFlow WMS</h1>
   <p><strong>Every pallet. Every location. Every movement.</strong></p>
   <p>Enterprise-style warehouse management portfolio application</p>
-  <p><a href="#quick-start--recruiter-demo-no-database-or-accounts">Run locally</a> · <a href="docs/demo.mp4">Watch the demo</a> · <a href="docs/wms-walkthrough.md">Warehouse walkthrough</a> · <a href="#architecture">Architecture</a></p>
+  <p><a href="https://achrafdev89.github.io/HelloFlow/"><strong>Live interactive demo</strong></a> · <a href="#quick-start--recruiter-demo-no-database-or-accounts">Run locally</a> · <a href="docs/demo.mp4">Watch the demo</a> · <a href="docs/wms-walkthrough.md">Warehouse walkthrough</a> · <a href="#architecture">Architecture</a></p>
   <img alt="Version 2.0" src="https://img.shields.io/badge/version-2.0-27845e" />
   <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" />
   <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?logo=javascript&logoColor=black" />
@@ -17,7 +17,7 @@
 
 HelloFlow WMS connects inventory intelligence with warehouse execution: receive stock against an ASN, track license plates and lots, direct putaway, allocate inventory, release picking waves, and pack and ship orders. Built as an independent portfolio project informed by practical warehouse operations, it demonstrates front-end engineering, business logic, and full-stack integration. All demo records are fictional; no employer data or proprietary WMS software is included.
 
-**Recruiter demo:** no account or database is required in browser-local mode. A public Pages deployment is prepared but has not yet been published. See [deployment instructions](#public-portfolio-deployment).
+**Recruiter demo:** no account or database is required in browser-local mode. [Launch the live GitHub Pages demo](https://achrafdev89.github.io/HelloFlow/).
 
 ## Visual demo
 
@@ -46,7 +46,7 @@ HelloFlow WMS connects inventory intelligence with warehouse execution: receive 
 
 </details>
 
-Screenshots were captured from the actual v2.0 source rendered in Chromium using an offline React 18 compatibility harness (the intended React 19/Vite build remains unverified). A local UUID/storage shim was used for the capture environment. The illustrated ASN, putaway and released wave were created through the interface using fictional data.
+Screenshots were captured from the actual v2.0 source rendered in Chromium using an offline React 18 compatibility harness (the React 19/Vite production build was subsequently deployed successfully). A local UUID/storage shim was used for the capture environment. The illustrated ASN, putaway and released wave were created through the interface using fictional data.
 
 ## Engineering highlights
 
@@ -147,16 +147,16 @@ Import supports 1–500 new SKUs (250 KB limit). Existing SKUs and malformed row
 
 ## Public portfolio deployment
 
-1. Create a public repository named `helloflow` and upload this source (not `.env` or `node_modules`).
-2. Under Settings → Pages, choose GitHub Actions as the source.
-3. Run the **Deploy demo to GitHub Pages** workflow manually. Its URL will appear in the workflow output. Add that URL to the GitHub repository About section and README.
-4. Pin the repository on your profile. The screenshots above are included; refresh them after verifying the React 19 production build.
+The public demo is deployed at [HelloFlow](https://achrafdev89.github.io/HelloFlow/). To redeploy:
+1. Under Settings → Pages, choose GitHub Actions as the source.
+2. Run the **Deploy demo to GitHub Pages** workflow manually on `main`.
+3. Confirm the workflow succeeds and verify the published demo.
 
 The Pages build is demo-only. To host the authenticated version, deploy Node.js and a private PostgreSQL service on a host supporting long-lived HTTP responses, run `npm run build:server`, and set `NODE_ENV=production`, `APP_ORIGIN=https://your-host`, and server-only database credentials. Configure HTTPS termination, disable SSE buffering, and back up the database. Never expose a shared administrator demo login. Hosting is not configured automatically.
 
 ## Verification and limitations
 
-26 Node tests passed locally (including a live HTTP API test against an in-memory test store), with one PostgreSQL integration test skipped. In a separate offline compatibility harness, Chromium successfully rendered eleven screens and exercised ASN receipt, RF putaway and wave release; mobile control tower had no horizontal overflow and no uncaught page errors were observed. The PostgreSQL integration test is included but requires `TEST_DATABASE_URL` pointing to an expendable test database. The npm registry was unreachable in the creation environment; dependency installation, real React/Vite build, Playwright browser suite, PostgreSQL integration, Lighthouse and automated accessibility audits have not been verified here. No public deployment has been performed. See `docs/release-checks.md` for security review and remaining release gates. This is a portfolio release candidate, not a certified production WMS. The enterprise workflows are simplified: one SKU per ASN/order, one staging area, no carrier/ERP/EDI integrations, no multi-site execution or proprietary HighJump compatibility. Task exception recovery and large-volume indexing require further work. In browser demo mode v2 uses a fresh storage key, so v1 browser data remains separate. Existing server data without an LPN ledger is initialized from SKU balances when the first new write occurs; back up the database before upgrading.
+26 Node tests passed locally (including a live HTTP API test against an in-memory test store), with one PostgreSQL integration test skipped. In a separate offline compatibility harness, Chromium successfully rendered eleven screens and exercised ASN receipt, RF putaway and wave release; mobile control tower had no horizontal overflow and no uncaught page errors were observed. The PostgreSQL integration test is included but requires `TEST_DATABASE_URL` pointing to an expendable test database. The npm registry was unreachable in the initial creation environment. The GitHub Pages workflow subsequently succeeded, including dependency installation, Node tests and the React/Vite production build. The live control tower and inventory inquiry were checked in Chrome. Full Playwright, PostgreSQL integration, Lighthouse and automated accessibility verification are separate release gates. See `docs/release-checks.md` for security review and remaining release gates. This is a portfolio release candidate, not a certified production WMS. The enterprise workflows are simplified: one SKU per ASN/order, one staging area, no carrier/ERP/EDI integrations, no multi-site execution or proprietary HighJump compatibility. Task exception recovery and large-volume indexing require further work. In browser demo mode v2 uses a fresh storage key, so v1 browser data remains separate. Existing server data without an LPN ledger is initialized from SKU balances when the first new write occurs; back up the database before upgrading.
 
 
 ---
