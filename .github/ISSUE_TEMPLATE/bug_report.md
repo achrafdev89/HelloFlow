@@ -9,6 +9,8 @@ about: Report incorrect or unexpected behavior in HelloFlow
 - Browser and version:
 - Display size (mobile, tablet, desktop):
 - Demo mode or local server mode:
+- Commit or version tested (if known):
+- Reproducibility (always, intermittent, once):
 
 ## Steps to reproduce
 
@@ -26,7 +28,7 @@ What happened instead? Include any error message.
 
 ## Verification details
 
-Does the issue persist after reloading? Does it affect keyboard navigation or a different viewport?
+Does the issue persist after reloading? Does it affect keyboard navigation or a different viewport? For inventory or receiving defects, include the expected and actual quantities using fictional sample SKUs. For accessibility defects, describe the keyboard sequence, focus behavior, or accessible name that failed.
 
 ## Screenshots or logs (optional)
 
